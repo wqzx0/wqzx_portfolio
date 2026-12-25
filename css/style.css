@@ -1,0 +1,406 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #8a8a94 #141417;
+}
+
+body {
+    background: #0a0a0c;
+    color: #ececec;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    cursor: crosshair;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR — arrows removed
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #141417;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8a8a94;
+    border-radius: 999px;
+    border: 2px solid #141417;
+    transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b4b4bc;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: #ffffff;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+::-webkit-scrollbar-corner {
+    background: #141417;
+}
+
+/* ============================================================
+   BACKGROUND LAYERS
+   ============================================================ */
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse 55% 45% at 15% 10%, rgba(160,160,170,0.20), transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 85%, rgba(110,110,120,0.18), transparent 60%),
+        radial-gradient(45% 40% at 50% 50%, rgba(70,70,80,0.14), transparent 65%),
+        radial-gradient(80% 60% at 50% 40%, rgba(255,255,255,0.05), transparent 70%);
+    animation: drift 22s ease-in-out infinite alternate;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+}
+
+@keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-2.5%, 1.5%) scale(1.06); }
+}
+
+/* keep crosshair on interactive elements */
+a, button, .project-item, .glass-panel {
+    cursor: crosshair;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.portfolio {
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   GLASS PANEL PRIMITIVE
+   ============================================================ */
+.glass-panel {
+    background: rgba(22, 22, 26, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 14px;
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header-panel {
+    padding: 2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.25rem;
+}
+
+.profile-pic {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: #1a1a1e;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.profile-pic:hover {
+    border-color: rgba(255, 255, 255, 0.65);
+    transform: scale(1.03);
+}
+
+.header-text h1 {
+    font-size: 3rem;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.subhead {
+    font-size: 1.05rem;
+    color: #9a9aa2;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   SECTION HEADINGS
+   ============================================================ */
+h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: #85858f;
+    font-weight: 500;
+    margin: 2.75rem 0 1.1rem 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.14), transparent);
+}
+
+/* ============================================================
+   PROJECT GRID
+   ============================================================ */
+.project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.project-item {
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+    position: relative;
+}
+
+.project-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14%;
+    bottom: 14%;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--stripe, rgba(255,255,255,0.5));
+    transition: top 0.25s ease, bottom 0.25s ease;
+}
+
+.project-item:nth-child(1) { --stripe: #ffffff; }
+.project-item:nth-child(2) { --stripe: #b4b4bc; }
+.project-item:nth-child(3) { --stripe: #8a8a94; }
+.project-item:nth-child(4) { --stripe: #d6d6dd; }
+.project-item:nth-child(5) { --stripe: #6e6e78; }
+
+.project-item:hover {
+    background: rgba(34, 34, 40, 0.88);
+    border-color: rgba(255, 255, 255, 0.14);
+    transform: translateX(4px);
+}
+
+.project-item:hover::before {
+    top: 4%;
+    bottom: 4%;
+}
+
+.project-title {
+    font-size: 1.3rem;
+    font-weight: 450;
+    color: #ffffff;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.project-year {
+    font-size: 0.78rem;
+    color: #7c7c86;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.project-desc {
+    font-size: 0.97rem;
+    color: #c4c4cc;
+    max-width: 92%;
+    line-height: 1.55;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+}
+
+.project-tags span {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9a9aa4;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* ============================================================
+   ABOUT & CONTACT PANELS
+   ============================================================ */
+.about-panel {
+    padding: 1.6rem 1.8rem;
+    font-size: 1.05rem;
+    color: #d2d2da;
+    line-height: 1.7;
+}
+
+.about-panel em {
+    font-style: normal;
+    color: #ffffff;
+    font-weight: 450;
+}
+
+.contact-panel {
+    padding: 1.5rem 1.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+}
+
+.contact-panel a {
+    color: #e6e6ec;
+    text-decoration: none;
+    font-size: 0.97rem;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-panel a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 560px) {
+    body {
+        padding: 2rem 1.1rem;
+    }
+    .header-panel {
+        padding: 1.5rem 1.4rem;
+        gap: 1.15rem;
+    }
+    .profile-pic {
+        width: 68px;
+        height: 68px;
+    }
+    .header-text h1 {
+        font-size: 2.05rem;
+    }
+    .subhead {
+        font-size: 0.9rem;
+    }
+    .project-item {
+        padding: 1.2rem 1.25rem;
+    }
+    .project-title {
+        font-size: 1.15rem;
+    }
+    .project-desc {
+        max-width: 100%;
+        font-size: 0.93rem;
+    }
+    .about-panel,
+    .contact-panel {
+        padding: 1.3rem 1.35rem;
+    }
+    .contact-panel {
+        gap: 0.7rem;
+    }
+    .contact-panel a {
+        font-size: 0.88rem;
+        padding: 0.4rem 0.9rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .portfolio {
+        max-width: 840px;
+    }
+    body {
+        padding: 3.5rem 2rem;
+    }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+a:focus-visible,
+.project-item:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-glow {
+        animation: none;
+    }
+    * {
+        transition: none !important;
+    }
+}
